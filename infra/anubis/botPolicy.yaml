@@ -1,0 +1,8 @@
+# Semua pengunjung wajib teka-teki (bawaan Anubis: yang tak cocok aturan = diloloskan)
+bots:
+  - name: semua-wajib
+    path_regex: .*
+    action: CHALLENGE
+    challenge:
+      difficulty: 4
+      algorithm: fast

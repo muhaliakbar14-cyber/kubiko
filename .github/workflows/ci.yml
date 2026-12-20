@@ -24,9 +24,9 @@ jobs:
       - run: npm ci
       - run: npm run build
 
-      # Deploy runs only on push to main; setup guide in DEPLOY.md
+      # Deploy runs only on push to main of the upstream repo (forks have no secrets); see DEPLOY.md
       - name: Deploy ke VPS
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && github.repository == 'muhaliakbar14-cyber/kubiko'
         env:
           SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
           KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
@@ -41,5 +41,5 @@ jobs:
           rsync -rlpz --delete-after --delay-updates dist/ "$TARGET:./"
 
       - name: Cek halaman live
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && github.repository == 'muhaliakbar14-cyber/kubiko'
         run: curl -fsSL https://kubiko.my.id/math-hero | grep '4 Tantangan Menanti' > /dev/null

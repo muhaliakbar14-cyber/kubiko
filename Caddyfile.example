@@ -34,6 +34,7 @@ files.kubiko.my.id {
 # 4. Stirling PDF Tools
 pdf.kubiko.my.id {
     encode gzip zstd
+    # 8889 = Anubis (anti-bot), lihat infra/anubis
     reverse_proxy {$PDF_BACKEND:127.0.0.1:8889}
 }
 
